@@ -1,0 +1,599 @@
+1. What is NLP (Natural Language Processing)?
+
+NLP stands for Natural Language Processing. It is a branch of Artificial Intelligence
+ that helps computers understand, interpret, process and generate human languages like 
+ English, Kannada and Hindi.
+
+For example:
+- Google Translate translates languages.
+- ChatGPT understands questions and generates responses.
+- Spam detection identifies unwanted emails.
+- Sentiment analysis identifies whether feedback is positive or negative.
+How does NLP work?
+Suppose we provide this input:
+
+"I love learning Java."
+
+An NLP system can perform different operations:
+1. Tokenization – Splits text into smaller units.
+2. Text processing – Processes text according to the task.
+3. Numerical representation – Converts text into numerical representations.
+4. Model processing – Uses machine learning or deep learning to perform the required task.
+5. Output – Generates a prediction or result.
+Remember: NLP is the overall field. LLM is one of the technologies developed within this field.
+2. What is a Language Model?
+Interview answer
+A language model is a machine learning model that learns patterns and relationships in language
+ and predicts the probability of the next word or token based on the previous context.
+Understand with an example
+Suppose I give the model:
+
+"I am learning _____."
+
+What could be the next word?
+- Java
+- Python
+- English
+- Programming
+The model learns from training data and calculates the probability of possible next words.
+
+For example:
+Next word	Probability
+Java	50%
+Python	30%
+English	15%
+Other	5%
+
+
+These numbers are hypothetical.
+
+The model predicts a continuation based on its learned patterns.
+
+Important interview point: Language models don't simply store sentences and retrieve them. 
+They learn statistical and linguistic patterns from training data.
+3. What are N-gram Models?
+Interview answer
+N-gram is a statistical language modelling technique that predicts 
+the probability of a word based on the previous N-1 words.
+
+There are different types of N-gram models.
+1. Unigram
+Unigram considers one word independently.
+
+Example:
+
+"Java is a programming language."
+
+It calculates the probability of individual words without considering their surrounding context.
+2. Bigram
+Bigram considers the previous one word.
+
+Example:
+
+"I love Java."
+
+If the input is:
+
+"I love"
+
+The model predicts the next word based on how frequently words appear after "I love" in its training data.
+3. Trigram
+Trigram considers the previous two words.
+
+Example:
+
+"I love learning Java."
+
+If the input is:
+
+"I love learning"
+
+It predicts the next word based on the previous two words.
+Comparison
+Type	Context considered
+Unigram	Individual word
+Bigram	Previous 1 word
+Trigram	Previous 2 words
+4-gram	Previous 3 words
+N-gram	Previous N-1 words
+
+
+What are the limitations of N-gram models?
+Interview answer:
+
+N-gram models have limited context because they consider only a fixed number of previous words. They also suffer from data sparsity, meaning many possible word combinations might not appear in the training dataset.
+
+For example:
+
+"Java is a programming language. I want to learn it because..."
+
+An N-gram model may struggle to connect information from distant parts of the text.
+
+This encouraged the development of neural language models.
+4. What are RNN, LSTM and GRU?
+Before Transformers, neural networks were widely used to process sequential data.
+A. RNN (Recurrent Neural Network)
+Interview answer:
+
+RNN is a type of neural network designed to process sequential data. It processes information one step at a time and maintains a hidden state to remember information from previous steps.
+
+Example:
+
+"I love learning Java."
+
+RNN processes:
+1. I
+2. love
+3. learning
+4. Java
+At each step, it passes information to the next step through its hidden state.
+
+Think of reading a sentence word by word while remembering what you have already read.
+
+Limitation:
+
+RNN suffers from the vanishing gradient problem, making it difficult to remember information from long sequences.
+B. LSTM (Long Short-Term Memory)
+Interview answer:
+
+LSTM is an improved version of RNN designed to remember long-term information. It uses a memory cell and three gates to control information.
+
+Three gates:
+1. Forget Gate – Decides what information to remove.
+2. Input Gate – Decides what new information to store.
+3. Output Gate – Decides what information to pass forward.
+Example:
+
+Suppose you read a paragraph containing someone's name at the beginning and a reference to that person at the end.
+
+LSTM helps preserve important information across the sequence.
+C. GRU (Gated Recurrent Unit)
+GRU is another improved version of RNN.
+
+It uses two main gates:
+- Update Gate.
+- Reset Gate.
+It has a simpler structure than LSTM.
+Interview comparison
+RNN	LSTM	GRU
+Basic architecture	Advanced RNN	Simplified LSTM-like architecture
+Hidden state	Hidden + cell state	Hidden state
+Struggles with long dependencies	Better long-term memory	Better long-term memory
+Simple	More complex	Comparatively simpler
+
+
+5. What is a Transformer?
+This is one of the most important interview questions for GenAI roles.
+Interview answer
+A Transformer is a deep learning architecture introduced in the 2017 research paper "Attention Is All You Need".
+
+It uses attention mechanisms, especially self-attention, to understand relationships between different tokens in a sequence.
+
+Unlike RNNs, which process sequences sequentially, Transformers can process input tokens in parallel during training.
+
+This makes them highly effective for processing long sequences and building large language models.
+Why were Transformers introduced?
+Consider:
+
+"The student went to the library because he wanted to study."
+
+When processing the word "he", the model needs to understand its relationship with "student".
+
+RNNs process words sequentially and may struggle with long-distance relationships.
+
+Transformers use self-attention to learn relationships between tokens directly.
+Basic Transformer architecture
+The original Transformer contains two major components:
+1. Encoder.
+2. Decoder.
+Encoder: Understands and creates contextual representations of input text.
+
+Decoder: Generates output based on the encoded information and previously generated tokens.
+6. What are the three types of Transformer architectures?
+This is frequently asked in LLM interviews.
+A. Encoder-only architecture
+Interview answer:
+
+Encoder-only models are designed primarily to understand input text and generate contextual representations.
+
+They process the input using bidirectional context, meaning they can consider information from both the left and right sides of a token.
+
+Example: BERT.
+
+Applications:
+- Sentiment analysis.
+- Text classification.
+- Named Entity Recognition.
+- Text understanding.
+Example:
+
+Input:
+
+"I love this product."
+
+The model can understand the sentence and classify its sentiment as positive.
+B. Decoder-only architecture
+Interview answer:
+
+Decoder-only models are designed primarily for generating text. They use causal self-attention, which means they can only attend to previous tokens and the current token, not future tokens.
+
+They predict the next token based on the previous context.
+
+Examples:
+- GPT.
+- Llama.
+- Many modern generative language models.
+Example:
+
+Input:
+
+"Artificial Intelligence is"
+
+Output:
+
+"transforming the world."
+
+The model continues generating tokens until the response is complete.
+C. Encoder-Decoder architecture
+Interview answer:
+
+Encoder-decoder models contain both an encoder and a decoder. The encoder understands the input, and the decoder generates the output based on the encoded representation.
+
+Examples:
+- T5.
+- BART.
+Applications:
+- Language translation.
+- Text summarization.
+- Text transformation.
+Important comparison
+Encoder-only	Decoder-only	Encoder-Decoder
+Understands input	Generates output	Input to output
+BERT	GPT	T5
+Bidirectional attention	Causal attention	Encoder + decoder attention
+
+
+Interview tip: Don't say every modern LLM uses decoder-only architecture. Many popular generative LLMs do, but other architectures also exist.
+7. What is an LLM?
+Interview answer
+LLM stands for Large Language Model. It is a type of language model trained on massive amounts of text data using deep learning architectures, commonly Transformers.
+
+It learns language patterns, relationships and contextual information to perform tasks such as text generation, summarization, question answering, translation and code generation.
+
+Examples:
+- ChatGPT.
+- Gemini.
+- Claude.
+- Llama.
+Why is it called Large?
+Three main reasons:
+1. Large training datasets.
+2. Large number of parameters.
+3. Large computational requirements.
+What are parameters?
+Parameters are the internal numerical values (weights and biases) that a neural network learns during training.
+
+For example, a model with billions of parameters has billions of learned numerical values.
+
+These parameters help the model learn patterns from training data.
+How does an LLM generate a response?
+Suppose you ask:
+
+"What is Java?"
+
+The process is:
+1. Your input is received.
+2. Tokenizer converts the text into tokens.
+3. Tokens are mapped to numerical IDs.
+4. Embedding layer converts IDs into vectors.
+5. Transformer layers process the vectors.
+6. Attention mechanisms identify relationships between tokens.
+7. The model calculates probabilities for possible next tokens.
+8. A decoding strategy selects the next token.
+9. The process repeats until the response is generated.
+8. What is a Token?
+Interview answer
+A token is the basic unit of text processed by a language model. It can represent a complete word, part of a word, punctuation or a special symbol.
+
+Important: One token does not always equal one word.
+
+Example:
+
+Input:
+
+"I love programming."
+
+A tokenizer might produce:
+["I", " love", " programming", "."]
+
+Here, there are four tokens.
+
+Another example:
+
+"Unbelievable"
+
+Depending on the tokenizer, it might become:
+["Un", "believ", "able"]
+
+Why do we need tokens?
+Computers process numerical data rather than directly processing human language.
+
+Therefore, text is converted into tokens and then mapped to numerical IDs.
+9. What is Tokenization?
+Interview answer
+Tokenization is the process of splitting input text into smaller units called tokens so that a language model can process the text.
+
+Example:
+
+Input:
+
+"Hello, I am learning NLP."
+
+Output:
+["Hello", ",", " I", " am", " learning", " NLP", "."]
+
+After tokenization, the tokenizer maps the tokens to numerical IDs using its vocabulary.
+
+Example (illustrative):
+Token	ID
+Hello	101
+I	102
+learning	103
+NLP	104
+
+
+The actual IDs depend on the tokenizer.
+Does every model have the same tokenizer?
+No.
+
+Different models may use different tokenization algorithms and vocabularies.
+
+For example:
+- OpenAI models use their respective tokenization configurations.
+- Llama models use their own tokenizer.
+- Some models use SentencePiece.
+- Some use Byte Pair Encoding (BPE).
+What is BPE?
+BPE stands for Byte Pair Encoding.
+
+It is a subword tokenization technique.
+
+It starts with smaller units and repeatedly merges frequently occurring adjacent units to build a vocabulary.
+
+For example:
+
+"playing"
+
+Could be represented as:
+["play", "ing"]
+
+This helps models handle words that are not present as complete vocabulary entries.
+What is tiktoken?
+tiktoken is an OpenAI-developed tokenizer library.
+
+It helps developers count tokens and convert text into token IDs for supported OpenAI tokenization schemes.
+
+Example:
+import tiktokenencoding = tiktoken.get_encoding("cl100k_base")text = "I am learning LLM"tokens = encoding.encode(text)print(tokens)print(len(tokens))
+
+
+What are special tokens?
+Special tokens are tokens used to represent structural information.
+
+Examples include:
+- Beginning of sequence.
+- End of sequence.
+- End of message.
+- Start of assistant response.
+- Tool-call markers.
+They help models distinguish different parts of the conversation.
+10. What are Embeddings?
+This is very important for LLM and RAG interviews.
+Interview answer
+An embedding is a numerical vector representation of text, words or tokens.
+
+It converts language into numerical form so that machine learning models can process semantic and contextual relationships.
+Example
+Consider three words:
+- King
+- Queen
+- Apple
+An embedding model converts them into vectors.
+
+Illustrative example:
+King  = [0.21, 0.45, 0.89]
+Queen = [0.22, 0.43, 0.85]
+Apple = [0.91, 0.12, 0.34]
+
+King and Queen may have more similar vector representations than King and Apple.
+
+Real embedding vectors usually have hundreds or thousands of dimensions.
+Types of Embeddings
+There are two important categories.
+A. Static Embeddings
+Interview answer:
+
+Static embeddings assign a fixed vector to each word regardless of the context in which it appears.
+
+Examples:
+- Word2Vec.
+- GloVe.
+- FastText.
+Example:
+
+Sentence 1: I deposited money in the bank.
+
+Sentence 2: I sat near the river bank.
+
+In static embeddings, the word "bank" receives the same vector in both sentences.
+
+Limitation: It cannot properly represent different meanings of the same word based on context.
+B. Contextual Embeddings
+Interview answer:
+
+Contextual embeddings generate word representations based on the surrounding words. Therefore, the same word can have different vector representations depending on the sentence.
+
+Example:
+
+Sentence 1: I deposited money in the bank.
+
+Sentence 2: I sat near the river bank.
+
+Here, the representation of "bank" changes depending on its context.
+
+Examples of models that produce contextual representations:
+- BERT.
+- GPT.
+Comparison
+Static Embedding	Contextual Embedding
+Fixed vector	Context-dependent vector
+Same word, same representation	Same word, different representations
+Word2Vec, GloVe	BERT, GPT
+
+
+Important technical point: Modern LLMs generally use learned token embeddings initially. Transformer layers then produce contextual representations.
+11. What is Attention?
+Interview answer
+Attention is a mechanism that allows a neural network to focus on relevant parts of the input while processing information.
+
+It helps the model identify which words or tokens are important for understanding a particular word or generating an output.
+Example
+Consider:
+
+"Chandrashekar is learning Java because he wants to become a developer."
+
+When processing "he", the model needs to understand its relationship with "Chandrashekar".
+
+Attention helps the model learn this relationship.
+Why is Attention important?
+Earlier RNN architectures had difficulty remembering information from long sequences.
+
+Attention allows models to establish relationships between different positions in the input more directly.
+12. What is Self-Attention?
+This is probably one of the most important questions in Transformer interviews.
+Interview answer
+Self-attention is a mechanism in which each token calculates how much attention it should pay to other tokens within the same input sequence.
+
+It helps the model understand relationships between words based on the surrounding context.
+Example
+Consider:
+
+"The animal didn't cross the road because it was tired."
+
+What does "it" refer to?
+
+The animal.
+
+Self-attention helps the model learn the relationship between "it" and "animal".
+How does Self-Attention work?
+Self-attention uses three important components:
+1. Query (Q).
+2. Key (K).
+3. Value (V).
+Let's understand them using a simple example.
+
+Imagine searching for a book in a library.
+Component	Meaning
+Query	What information am I looking for?
+Key	What information does each book contain?
+Value	What information does the book provide?
+
+
+Technical working
+Step 1: Query, Key and Value
+
+For every input token, the model generates three vectors:
+- Query vector.
+- Key vector.
+- Value vector.
+Step 2: Calculate attention scores
+
+The model compares Query vectors with Key vectors.
+
+This determines how relevant different tokens are to each other.
+
+Step 3: Apply Softmax
+
+The scores are converted into attention weights.
+
+Step 4: Multiply with Value
+
+The attention weights are applied to the Value vectors.
+
+Step 5: Generate output
+
+The model creates a context-aware representation for each token.
+Self-Attention formula
+\[
+Attention(Q,K,V)=
+Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\]
+You don't need to memorize the formula immediately. First understand the purpose of Q, K and V.
+13. What is Multi-Head Attention?
+Interview answer
+Multi-Head Attention is a mechanism in which multiple attention heads operate in parallel to capture different relationships between tokens.
+
+For example, different heads may learn:
+- Grammatical relationships.
+- Semantic relationships.
+- Pronoun references.
+- Long-distance dependencies.
+Instead of depending on one attention operation, the Transformer uses multiple attention heads and combines their outputs.
+14. Most Important Interview Differences
+These differences are worth practising.
+Concepts	Difference
+NLP vs LLM	NLP is a field; LLM is a type of language model
+LM vs LLM	LLM is a large-scale language model
+Bigram vs Trigram	One previous word vs two previous words
+RNN vs Transformer	Sequential processing vs attention-based processing
+RNN vs LSTM	Basic recurrent network vs gated memory architecture
+Encoder vs Decoder	Understands input vs generates output
+Token vs Word	Token can be a word or part of a word
+Tokenizer vs Tokenization	Tool/algorithm vs process
+Token vs Embedding	Numerical ID vs vector representation
+Static vs Contextual Embedding	Fixed vs context-dependent
+Attention vs Self-Attention	General attention mechanism vs attention within the same sequence
+Attention vs Multi-Head Attention	Attention operation vs multiple parallel attention heads
+
+
+15. One Complete Interview Explanation
+Suppose the interviewer asks:
+
+"Can you explain how an LLM works from scratch?"
+
+You can answer like this:
+An LLM stands for Large Language Model. It is a type of language model trained on massive amounts of text data using deep learning architectures, commonly Transformers.
+
+The main objective of a language model is to learn patterns in language and predict the next token based on the previous context.
+
+Let me explain how it works.
+
+First, when a user provides input, the tokenizer converts the text into smaller units called tokens. These tokens are mapped to numerical IDs using the model's vocabulary.
+
+Next, the embedding layer converts these token IDs into numerical vectors called embeddings.
+
+These embeddings are passed through Transformer layers, where self-attention helps the model understand relationships between different tokens.
+
+Self-attention uses three components called Query, Key and Value to calculate how much importance each token should give to other tokens.
+
+After processing the information, the model calculates probabilities for the next possible token and selects one based on its decoding strategy.
+
+This process continues until the complete response is generated.
+
+Examples of popular LLMs include ChatGPT, Gemini, Claude and Llama.
+
+
+
+16. What to Study Next?
+Once you understand the above topics, move to these concepts in this order:
+Order	Topic	Why it matters
+1	Positional Encoding	How Transformers understand token positions
+2	Feed Forward Network	What happens after attention
+3	Masked Self-Attention	How GPT predicts the next token
+4	Pretraining	How LLMs learn from large datasets
+5	Fine-tuning	How pretrained models adapt to tasks
+6	Instruction Tuning	How models learn to follow instructions
+7	RLHF	How human feedback improves model behaviour
+8	Vector Databases	How embeddings are stored and searched
+9	RAG	How LLMs use external knowledge
+10	LangChain	How to develop LLM applications
